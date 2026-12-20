@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xm64ru.github.io/gsmplus/sitemap.xml

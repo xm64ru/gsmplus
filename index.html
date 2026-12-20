@@ -3,13 +3,610 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>gsmplus</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>GSM+ — Разблокировка телефонов в Саратове и удалённо по всему миру</title>
+    <meta
+      name="description"
+      content="Разблокировка iPhone и Android от мошенников (чужой Apple ID, iCloud, Lost Mode), FRP, Mi Account, Huawei ID, MDM и отвязка от оператора. Офис в Саратове (ул. Рахова, 58/60) и удалённо по всему миру. Сроки от 15 минут, возврат при неудаче."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "GSM+",
+        "description": "Сервис программной разблокировки телефонов Apple и Android, помощь пострадавшим от мошенников, удалённая разблокировка по всему миру и B2B для мастеров.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Саратов",
+          "streetAddress": "ул. Рахова, 58/60",
+          "addressCountry": "RU"
+        },
+        "areaServed": "Worldwide"
+      }
+    </script>
   </head>
   <body>
-    <main class="container">
-      <h1>gsmplus</h1>
-      <p>Сайт успешно создан и готов к публикации на GitHub Pages.</p>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">
+          <span class="logo-mark">G+</span>
+          <span class="logo-text">GSM<span>+</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#services">Услуги и цены</a>
+          <a href="services/moshenniki-icloud.html">От мошенников</a>
+          <a href="services/remote-b2b.html">Удалённо / B2B</a>
+          <a href="#cases">Видео и отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-sm btn-ghost-dark btn-outline-phone" href="tel:+70000000000" data-phone-link data-phone-text>+7 (000) 000-00-00</a>
+          <a class="btn btn-sm btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Telegram 24/7</a>
+          <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO + ЭКСТРЕННЫЙ БЛОК -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="badge badge-dark">Саратов (ул. Рахова, 58/60) • Удалённо по всему миру</span>
+            <h1>Разблокировка телефонов от мошенников и 99% программных услуг Apple и Android</h1>
+            <p class="hero-lead">
+              Помогаем при чужом Apple ID / iCloud, вымогательстве, FRP Google, Mi Account, Huawei ID,
+              MDM и операторских блокировках. Работаем с частными клиентами, мастерами и сервисными центрами.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-lg btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Написать в Telegram</a>
+              <a class="btn btn-lg btn-primary" href="#request">Оставить заявку</a>
+              <a class="btn btn-lg btn-ghost-dark" href="tel:+70000000000" data-phone-link>Позвонить</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-value">15–60 мин</div>
+                <div class="metric-label">FRP, код-пароль и быстрые случаи</div>
+              </div>
+              <div>
+                <div class="metric-value">1–24 часа</div>
+                <div class="metric-label">Серверные и сложные заявки</div>
+              </div>
+              <div>
+                <div class="metric-value">100% возврат</div>
+                <div class="metric-label">Если задача не решена</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="emergency-card" id="emergency">
+            <span class="badge badge-danger"><span class="pulse-dot"></span> Экстренная помощь</span>
+            <h2>Чужой Apple ID / iCloud или блокировка от мошенников?</h2>
+            <p>
+              <strong>Не переводите деньги вымогателям</strong> — часто они просят оплату повторно и не
+              возвращают доступ. Сначала получите консультацию до приезда в офис.
+            </p>
+            <ul class="emergency-list">
+              <li>Чужой Apple ID / iCloud, режим пропажи (Lost Mode)</li>
+              <li>Блокировка Android / удалённое управление мошенников</li>
+              <li>MDM, корпоративные и кредитные блокировки</li>
+              <li>Для подтверждения владения подойдут скриншоты переписки с мошенниками</li>
+            </ul>
+            <div class="emergency-actions">
+              <a class="btn btn-danger" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Срочно написать в Telegram (24/7)</a>
+              <a class="btn btn-ghost-dark" href="services/moshenniki-icloud.html">Как проходит разблокировка →</a>
+            </div>
+            <div class="emergency-note">Писать можно круглосуточно 24/7 — отвечаем по мере возможности.</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- УСЛУГИ И ЦЕНЫ -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-primary">Прозрачные ориентиры по цене</span>
+            <h2>Услуги и вилка цен «от … ₽»</h2>
+            <p>
+              Выполняем 99% вариантов программных услуг по устройствам Apple и Android — в офисе в Саратове
+              и удалённо для клиентов и сервисов по всему миру.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <a class="card card-danger" href="services/moshenniki-icloud.html">
+              <div class="card-top">
+                <span class="card-icon">⚠</span>
+                <span class="price-tag">от 3 500 ₽</span>
+              </div>
+              <h3>Разблокировка от мошенников</h3>
+              <p class="card-text">Чужой Apple ID / iCloud (режим пропажи, вымогательство), удалённая блокировка Android, консультация до приезда.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/apple.html">
+              <div class="card-top">
+                <span class="card-icon"></span>
+                <span class="price-tag">от 1 500 ₽</span>
+              </div>
+              <h3>Apple iPhone / iPad</h3>
+              <p class="card-text">Снятие код-пароля экрана, iCloud, подготовка и восстановление ПО, корпоративные профили MDM.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/samsung.html">
+              <div class="card-top">
+                <span class="card-icon">S</span>
+                <span class="price-tag">от 1 500 ₽</span>
+              </div>
+              <h3>Samsung</h3>
+              <p class="card-text">Обход и снятие FRP (Google-аккаунт), разблокировка экрана, программное восстановление моделей Galaxy.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/xiaomi.html">
+              <div class="card-top">
+                <span class="card-icon">M</span>
+                <span class="price-tag">от 1 500 ₽</span>
+              </div>
+              <h3>Xiaomi / Redmi / POCO</h3>
+              <p class="card-text">Снятие Mi Account и FRP Google-аккаунта, восстановление после неудачного сброса и прошивки.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/huawei.html">
+              <div class="card-top">
+                <span class="card-icon">H</span>
+                <span class="price-tag">от 1 500 ₽</span>
+              </div>
+              <h3>Huawei / Honor</h3>
+              <p class="card-text">Снятие Huawei ID и FRP, восстановление доступа на актуальных прошивках EMUI и MagicOS.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/android-frp.html">
+              <div class="card-top">
+                <span class="card-icon">A</span>
+                <span class="price-tag">от 1 500 ₽</span>
+              </div>
+              <h3>Realme / OPPO / Vivo / Tecno / Infinix</h3>
+              <p class="card-text">Снятие FRP Google, графического ключа и код-пароля, программный ремонт Android-смартфонов.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/carrier-mdm.html">
+              <div class="card-top">
+                <span class="card-icon">🔒</span>
+                <span class="price-tag">от 2 500 ₽</span>
+              </div>
+              <h3>MDM и кредитные блокировки</h3>
+              <p class="card-text">Корпоративные, демонстрационные и кредитные блокировки Apple и Android (оценка после проверки IMEI / SN).</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card" href="services/carrier-mdm.html#carrier">
+              <div class="card-top">
+                <span class="card-icon">📶</span>
+                <span class="price-tag">от 2 000 ₽</span>
+              </div>
+              <h3>Отвязка от оператора (SIM Lock)</h3>
+              <p class="card-text">Carrier / SIM Lock для устройств, заблокированных под зарубежных и локальных операторов связи.</p>
+              <span class="card-footer-link">Подробнее →</span>
+            </a>
+
+            <a class="card card-dark" href="services/remote-b2b.html">
+              <div class="card-top">
+                <span class="card-icon">🌍</span>
+                <span class="price-tag" style="color:#7dd3fc;">B2B / Мир</span>
+              </div>
+              <h3>Удалённо и для мастеров</h3>
+              <p class="card-text">Работаем по всему миру: через ПК (AnyDesk / RustDesk / USB Redirector) или без ПК по IMEI / SN. Спецусловия для СЦ.</p>
+              <span class="card-footer-link" style="color:#7dd3fc;">Условия сотрудничества →</span>
+            </a>
+          </div>
+
+          <div class="notice-box">
+            <strong>Важно о стоимости:</strong> указана стартовая цена «от … ₽». Точная стоимость и срок
+            называются <strong>только после проверки IMEI / серийного номера или диагностики устройства</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- БРЕНДЫ -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-primary">Поддерживаемые бренды</span>
+            <h2>Работаем с 99% моделей Apple и Android</h2>
+          </div>
+
+          <div class="brand-grid">
+            <a class="brand-chip" href="services/apple.html">
+              <strong>Apple</strong>
+              <span>iPhone, iPad, iCloud, MDM</span>
+            </a>
+            <a class="brand-chip" href="services/samsung.html">
+              <strong>Samsung</strong>
+              <span>FRP, код экрана, Galaxy</span>
+            </a>
+            <a class="brand-chip" href="services/xiaomi.html">
+              <strong>Xiaomi / Redmi / POCO</strong>
+              <span>Mi Account, FRP</span>
+            </a>
+            <a class="brand-chip" href="services/huawei.html">
+              <strong>Huawei / Honor</strong>
+              <span>Huawei ID, FRP</span>
+            </a>
+            <a class="brand-chip" href="services/android-frp.html">
+              <strong>Realme / OPPO</strong>
+              <span>FRP, пароль, сброс</span>
+            </a>
+            <a class="brand-chip" href="services/android-frp.html">
+              <strong>Vivo / Tecno / Infinix</strong>
+              <span>FRP, экран, ПО</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ФОРМАТЫ РАБОТЫ: ОФИС + УДАЛЁННО + B2B -->
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-primary">Удобный формат</span>
+            <h2>Локально в Саратове и удалённо по всему миру</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="step-num">01</span>
+              <h3>Офис в Саратове</h3>
+              <p class="card-text">Личный приём по адресу: <strong>г. Саратов, ул. Рахова, 58/60</strong>.</p>
+              <ul class="clean-list">
+                <li>Бесплатная консультация пострадавших до приезда</li>
+                <li>Диагностика и разблокировка на месте</li>
+                <li>Для подтверждения владения подойдут скриншоты переписки</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="step-num">02</span>
+              <h3>Удалённо с ПК (весь мир)</h3>
+              <p class="card-text">Подключаемся и выполняем разблокировку дистанционно, где бы вы ни находились.</p>
+              <ul class="clean-list">
+                <li>Компьютер или ноутбук на Windows</li>
+                <li>Исправный USB-кабель</li>
+                <li>AnyDesk, RustDesk или USB Redirector</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="step-num">03</span>
+              <h3>Без ПК и B2B для сервисов</h3>
+              <p class="card-text">Часть серверных услуг выполняется вообще без подключения кабеля.</p>
+              <ul class="clean-list">
+                <li>По IMEI, серийному номеру или фото чека</li>
+                <li>Партнёрские условия для мастеров и СЦ</li>
+                <li>Оперативная связь в Telegram 24/7</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid-2" style="margin-top: 1.5rem;">
+            <article class="card">
+              <span class="badge badge-success" style="width: fit-content;">Оплата и гарантии</span>
+              <h3>Честные условия и возврат средств</h3>
+              <ul class="clean-list">
+                <li>Для серверных заявок требуется предоплата или работа через гаранта</li>
+                <li><strong>При неудаче — полный возврат средств</strong></li>
+                <li>Сроки и стоимость фиксируем до начала работ</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-primary" style="width: fit-content;">Сохранность данных</span>
+              <h3>Предупреждаем заранее о фото и файлах</h3>
+              <ul class="clean-list">
+                <li>В части случаев фото и пользовательские данные сохраняются</li>
+                <li>В ряде случаев телефон сбрасывается к заводским настройкам (данные стираются)</li>
+                <li>Всегда сообщаем вариант до запуска процедуры</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВИДЕО КЕЙС И ОТЗЫВЫ -->
+      <section class="section section-alt" id="cases">
+        <div class="container">
+          <div class="case-grid">
+            <div>
+              <span class="badge badge-success">Видео «до и после»</span>
+              <h2 style="margin: 0.7rem 0 0.75rem; font-size: clamp(1.65rem, 2.8vw, 2.2rem); line-height: 1.2;">
+                Реальный процесс работы и разблокировки
+              </h2>
+              <p style="color: var(--ink-muted); margin: 0 0 1.25rem;">
+                Показываем процесс наглядно: от заблокированного состояния до полностью рабочего устройства.
+                В Telegram по запросу отправим свежие примеры по вашей модели.
+              </p>
+              <a class="btn btn-primary" href="#request">Узнать по моей модели</a>
+            </div>
+
+            <div class="video-shell">
+              <video controls playsinline preload="metadata" src="assets/media/case-unlock.mp4">
+                Ваш браузер не поддерживает воспроизведение видео.
+              </video>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 2.5rem;">
+            <article class="card review-placeholder">
+              <div class="stars">★★★★★</div>
+              <h3>Отзывы на Авито</h3>
+              <p class="card-text">Здесь разместим прямую ссылку и скриншоты проверенных отзывов клиентов с Авито.</p>
+              <a class="card-footer-link" href="https://www.avito.ru/" target="_blank" rel="noopener" data-avito-link>Перейти на Авито →</a>
+            </article>
+
+            <article class="card review-placeholder">
+              <div class="stars">★★★★★</div>
+              <h3>Благодарности в Telegram</h3>
+              <p class="card-text">Скрины реальных переписок и благодарностей от клиентов после снятия блокировки и спасения от мошенников.</p>
+              <a class="card-footer-link" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Запросить в Telegram →</a>
+            </article>
+
+            <article class="card review-placeholder">
+              <div class="stars">★★★★★</div>
+              <h3>Фото и видео «до и после»</h3>
+              <p class="card-text">Регулярно пополняем архив выполненных работ по Apple iPhone, Samsung, Xiaomi, Huawei и другим брендам.</p>
+              <a class="card-footer-link" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Написать мастеру →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ФОРМА ЗАЯВКИ В TELEGRAM -->
+      <section class="section" id="request">
+        <div class="container">
+          <div class="grid-2" style="align-items: start;">
+            <div>
+              <span class="badge badge-primary">Заявка за 1 минуту</span>
+              <h2 style="margin: 0.7rem 0 0.75rem; font-size: clamp(1.65rem, 2.8vw, 2.2rem); line-height: 1.2;">
+                Отправьте заявку прямо в Telegram
+              </h2>
+              <p style="color: var(--ink-muted); margin: 0 0 1.25rem;">
+                Опишите модель и проблему — проверим возможность разблокировки, назовём точную стоимость
+                и сроки. Писать можно <strong>24/7</strong>, отвечаем по мере возможности.
+              </p>
+
+              <ul class="clean-list">
+                <li>Можно указать IMEI или серийный номер для быстрой проверки</li>
+                <li>Если вы пострадали от мошенников — просто выберите первый пункт, проконсультируем бесплатно</li>
+                <li>Для мастеров и СЦ действует партнёрский тариф B2B</li>
+              </ul>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+                <a class="btn btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Написать напрямую в Telegram</a>
+                <a class="btn btn-outline" href="tel:+70000000000" data-phone-link data-phone-text>+7 (000) 000-00-00</a>
+              </div>
+            </div>
+
+            <form class="form-card" id="lead-form">
+              <div class="form-grid">
+                <div class="field field-full">
+                  <label for="service">Тип блокировки / услуга</label>
+                  <select id="service" name="service" required>
+                    <option value="Разблокировка от мошенников (чужой Apple ID / вымогательство)">Разблокировка от мошенников (чужой Apple ID / вымогательство)</option>
+                    <option value="Блокировка Android от мошенников">Блокировка Android от мошенников</option>
+                    <option value="Apple iPhone / iPad (iCloud, код-пароль)">Apple iPhone / iPad (iCloud, код-пароль)</option>
+                    <option value="Samsung (FRP Google, экран)">Samsung (FRP Google, экран)</option>
+                    <option value="Xiaomi / Redmi / POCO (Mi Account, FRP)">Xiaomi / Redmi / POCO (Mi Account, FRP)</option>
+                    <option value="Huawei / Honor (Huawei ID, FRP)">Huawei / Honor (Huawei ID, FRP)</option>
+                    <option value="Realme / OPPO / Vivo / Tecno / Infinix">Realme / OPPO / Vivo / Tecno / Infinix</option>
+                    <option value="MDM / корпоративная / кредитная блокировка">MDM / корпоративная / кредитная блокировка</option>
+                    <option value="Отвязка от оператора (Carrier / SIM Lock)">Отвязка от оператора (Carrier / SIM Lock)</option>
+                    <option value="B2B сотрудничество (мастер / сервисный центр)">B2B сотрудничество (мастер / сервисный центр)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="model">Модель устройства</label>
+                  <input id="model" name="model" type="text" placeholder="Например, iPhone 14 Pro" required />
+                </div>
+
+                <div class="field">
+                  <label for="imei">IMEI / серийный номер (необязательно)</label>
+                  <input id="imei" name="imei" type="text" placeholder="15 цифр IMEI или SN" />
+                </div>
+
+                <div class="field">
+                  <label for="mode">Формат работы</label>
+                  <select id="mode" name="mode">
+                    <option value="Офис в Саратове (Рахова 58/60)">Офис в Саратове (Рахова 58/60)</option>
+                    <option value="Удалённо с ПК (Windows + AnyDesk/RustDesk)">Удалённо с ПК (Windows + AnyDesk/RustDesk)</option>
+                    <option value="Удалённо без ПК (по IMEI / SN)">Удалённо без ПК (по IMEI / SN)</option>
+                    <option value="B2B для сервисного центра">B2B для сервисного центра</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="contact">Ваш Telegram или телефон</label>
+                  <input id="contact" name="contact" type="text" placeholder="@username или +7..." required />
+                </div>
+
+                <div class="field field-full">
+                  <label for="comment">Комментарий</label>
+                  <textarea id="comment" name="comment" rows="3" placeholder="Кратко опишите ситуацию: как заблокировался телефон, есть ли скриншоты переписки и т. д."></textarea>
+                </div>
+
+                <div class="field field-full">
+                  <button class="btn btn-lg btn-primary" type="submit" style="width: 100%;">Отправить заявку в Telegram</button>
+                </div>
+              </div>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- КОНТАКТЫ И КАРТА -->
+      <section class="section section-alt" id="contacts">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-primary">Контакты и адрес</span>
+            <h2>Офис в Саратове — ул. Рахова, 58/60</h2>
+            <p>Перед приездом напишите в Telegram для консультации и уточнения времени приёма.</p>
+          </div>
+
+          <div class="grid-2" style="align-items: stretch;">
+            <div class="card">
+              <h3>Как с нами связаться</h3>
+              <ul class="clean-list">
+                <li><strong>Город:</strong> Саратов</li>
+                <li><strong>Адрес:</strong> ул. Рахова, 58/60</li>
+                <li><strong>График:</strong> писать можно 24/7, отвечаю по мере возможности</li>
+                <li><strong>Telegram:</strong> <a href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link data-tg-handle style="color: var(--primary); font-weight: 600;">@gsmplus_saratov</a></li>
+                <li><strong>Телефон:</strong> <a href="tel:+70000000000" data-phone-link data-phone-text style="color: var(--primary); font-weight: 600;">+7 (000) 000-00-00</a></li>
+              </ul>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; padding-top: 1rem;">
+                <a class="btn btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Открыть Telegram</a>
+                <a class="btn btn-outline" href="https://yandex.ru/maps/?text=Саратов%20ул.%20Рахова%2058%2F60" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
+              </div>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                title="Карта: Саратов, ул. Рахова, 58/60"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%85%D0%BE%D0%B2%D0%B0%2C%2058%2F60&z=16"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-primary">Частые вопросы</span>
+            <h2>Ответы перед обращением</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Телефон заблокировали мошенники и требуют деньги. Что делать?</summary>
+              <div class="faq-body">
+                Не переводите деньги вымогателям и не сбрасывайте устройство самостоятельно без консультации.
+                Сделайте скриншоты переписки (они подойдут для подтверждения владения) и сразу напишите нам в Telegram.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Как вы работаете удалённо в другом городе или стране?</summary>
+              <div class="faq-body">
+                Два варианта: 1) Через ваш компьютер на Windows + кабель и AnyDesk / RustDesk / USB Redirector;
+                2) Без ПК — по IMEI, серийному номеру или фото чека (для поддерживаемых серверных услуг).
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Сохранятся ли фотографии и данные?</summary>
+              <div class="faq-body">
+                В части случаев данные удаётся сохранить, но при ряде блокировок требуется сброс к заводским настройкам.
+                Мы всегда заранее предупреждаем, какой сценарий возможен именно для вашей модели.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Что если разблокировать не получится?</summary>
+              <div class="faq-body">
+                Для серверных заявок требуется предоплата или гарант, и при неудачном результате мы делаем
+                <strong>полный возврат средств</strong>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Сколько времени занимает разблокировка?</summary>
+              <div class="faq-body">
+                Быстрые случаи (FRP, код-пароль и часть программных работ) — 15–60 минут.
+                Сложные и серверные заявки — в течение дня (1–24 часа).
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="logo" href="index.html" style="margin-bottom: 0.75rem;">
+              <span class="logo-mark">G+</span>
+              <span class="logo-text">GSM<span>+</span></span>
+            </a>
+            <p style="margin: 0; max-width: 34ch;">
+              Сервис программной разблокировки Apple и Android. Саратов, ул. Рахова, 58/60 — и удалённо по всему миру.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Услуги</h4>
+            <ul>
+              <li><a href="services/moshenniki-icloud.html">От мошенников / iCloud</a></li>
+              <li><a href="services/apple.html">Apple iPhone / iPad</a></li>
+              <li><a href="services/samsung.html">Samsung FRP</a></li>
+              <li><a href="services/xiaomi.html">Xiaomi / Redmi / POCO</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ещё услуги</h4>
+            <ul>
+              <li><a href="services/huawei.html">Huawei / Honor</a></li>
+              <li><a href="services/android-frp.html">Realme / OPPO / Vivo / Tecno</a></li>
+              <li><a href="services/carrier-mdm.html">MDM и отвязка от оператора</a></li>
+              <li><a href="services/remote-b2b.html">Удалённо и B2B</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Контакты</h4>
+            <ul>
+              <li>Саратов, ул. Рахова, 58/60</li>
+              <li>Писать можно 24/7</li>
+              <li><a href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link data-tg-handle>@gsmplus_saratov</a></li>
+              <li><a href="tel:+70000000000" data-phone-link data-phone-text>+7 (000) 000-00-00</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 GSM+ — программная разблокировка устройств</span>
+          <span>Указанные цены «от … ₽» не являются публичной офертой.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sticky mobile CTA bar -->
+    <div class="mobile-cta-bar" aria-label="Быстрая связь">
+      <a class="btn btn-sm btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Telegram 24/7</a>
+      <a class="btn btn-sm btn-primary" href="tel:+70000000000" data-phone-link>Позвонить</a>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/main.js"></script>
   </body>
 </html>
