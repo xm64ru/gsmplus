@@ -17,7 +17,6 @@
 - `assets/css/styles.css` — адаптивные стили
 - `assets/js/config.js` — настройки контактов (Telegram, телефон, ссылка на Авито, URL прокси для Telegram-бота)
 - `assets/js/main.js` — мобильное меню, подстановка контактов, отправка формы в Telegram
-- `assets/media/case-unlock.mp4` — видео-кейс «до и после»
 - `sitemap.xml` и `robots.txt` — для индексации в Яндексе и Google
 
 ## Быстрая настройка

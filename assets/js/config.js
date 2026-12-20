@@ -12,9 +12,9 @@ window.GSMPLUS_CONFIG = {
   brandName: "GSM+",
   city: "Саратов",
   address: "ул. Рахова, 58/60",
-  telegramUsername: "gsmplus_saratov",
-  phoneDisplay: "+7 (000) 000-00-00",
-  phoneHref: "+70000000000",
+  telegramUsername: "oraclebase",
+  phoneDisplay: "+7 (927) 917-17-03",
+  phoneHref: "+79279171703",
   avitoUrl: "https://www.avito.ru/",
   telegramBotEndpoint: ""
 };
