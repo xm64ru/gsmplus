@@ -15,6 +15,6 @@ window.GSMPLUS_CONFIG = {
   telegramUsername: "oraclebase",
   phoneDisplay: "+7 (927) 917-17-03",
   phoneHref: "+79279171703",
-  avitoUrl: "https://www.avito.ru/",
+  avitoUrl: "https://www.avito.ru/brands/632dbda38ece9f778f3ce26311889770",
   telegramBotEndpoint: ""
 };
