@@ -1036,11 +1036,19 @@ code {
    -------------------------------------------------------------------------- */
 .mode-anim-wrap {
   margin-top: 0.4rem;
-  padding: 0.85rem;
+  padding: 0.6rem;
   border-radius: 14px;
   background: #0b1220;
   border: 1px solid #1e293b;
   overflow: hidden;
+}
+
+.mode-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 10px;
+  background: #0b1220;
 }
 
 .mode-anim {
