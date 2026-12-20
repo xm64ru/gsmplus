@@ -1108,6 +1108,65 @@ code {
   background: #0b1220;
 }
 
+/* Chimera Model Picker
+   -------------------------------------------------------------------------- */
+.tp-picker-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.tp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.tp-quick-chip {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.tp-quick-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tp-result-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.tp-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.tp-toast {
+  font-size: 0.86rem;
+  color: #6ee7b7;
+  min-height: 1.2em;
+}
+
 .mode-anim {
   width: 100%;
   height: auto;

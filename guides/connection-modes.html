@@ -51,6 +51,7 @@
             EUB, USB COM 1.0, Fastboot, Recovery и DFU.
           </p>
           <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn btn-lg btn-primary" href="#chimera-picker">Поиск тестпоинта в Chimera ↓</a>
             <a class="btn btn-lg btn-tg" href="https://t.me/oraclebase" target="_blank" rel="noopener" data-tg-link>Не получается? Написать в Telegram</a>
           </div>
         </div>
@@ -330,6 +331,99 @@
           </div>
         </div>
       </section>
+      <!-- ПОИСК ТЕСТПОИНТА ПО МОДЕЛИ (CHIMERA) -->
+      <section class="section section-alt" id="chimera-picker">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-success">Быстрый подбор • Chimera Tool</span>
+            <h2>Выбор модели и переход к тестпоинту в Chimera</h2>
+            <p>
+              Выберите бренд и введите модель — название автоматически скопируется в буфер обмена, а кнопки ниже
+              откроют официальную базу <strong>chimeratool.com/en/test-points</strong> или точную карточку модели.
+            </p>
+          </div>
+
+          <div class="tp-picker-card">
+            <div class="form-grid">
+              <div class="field">
+                <label for="tp-brand">Бренд</label>
+                <select id="tp-brand">
+                  <option value="Xiaomi">Xiaomi / Redmi / POCO</option>
+                  <option value="Samsung">Samsung</option>
+                  <option value="Huawei">Huawei / Honor</option>
+                  <option value="Realme">Realme</option>
+                  <option value="OPPO">OPPO</option>
+                  <option value="Vivo">Vivo</option>
+                  <option value="Tecno">Tecno / Infinix</option>
+                  <option value="Motorola">Motorola</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="tp-model">Модель (или код платы / модели)</label>
+                <input
+                  id="tp-model"
+                  type="text"
+                  list="tp-models-list"
+                  value="Redmi Note 12"
+                  placeholder="Например, SM-A546E, Redmi Note 12, Honor X8..."
+                />
+                <datalist id="tp-models-list">
+                  <option value="Redmi Note 12"></option>
+                  <option value="Redmi Note 11"></option>
+                  <option value="Redmi Note 10"></option>
+                  <option value="POCO X3 Pro"></option>
+                  <option value="POCO M5"></option>
+                  <option value="Galaxy A54"></option>
+                  <option value="Galaxy A32"></option>
+                  <option value="Galaxy A14"></option>
+                  <option value="Galaxy S22"></option>
+                  <option value="Honor X8"></option>
+                  <option value="Huawei P30 Lite"></option>
+                  <option value="Realme C55"></option>
+                  <option value="OPPO A57"></option>
+                  <option value="Vivo Y21"></option>
+                  <option value="Tecno Spark 10"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="tp-chip-row" aria-label="Популярные модели">
+              <button class="tp-quick-chip" type="button" data-brand="Xiaomi" data-model="Redmi Note 12">Redmi Note 12</button>
+              <button class="tp-quick-chip" type="button" data-brand="Xiaomi" data-model="POCO X3 Pro">POCO X3 Pro</button>
+              <button class="tp-quick-chip" type="button" data-brand="Samsung" data-model="Galaxy A14">Galaxy A14</button>
+              <button class="tp-quick-chip" type="button" data-brand="Samsung" data-model="Galaxy A54">Galaxy A54</button>
+              <button class="tp-quick-chip" type="button" data-brand="Huawei" data-model="Honor X8">Honor X8</button>
+              <button class="tp-quick-chip" type="button" data-brand="Realme" data-model="C55">Realme C55</button>
+              <button class="tp-quick-chip" type="button" data-brand="Tecno" data-model="Spark 10">Tecno Spark 10</button>
+            </div>
+
+            <div class="tp-result-box">
+              <div>
+                <div style="font-size: 0.85rem; color: #94a3b8;">Выбранное устройство</div>
+                <div id="tp-selected-title" style="font-size: 1.25rem; font-weight: 700; margin-top: 0.15rem;">Xiaomi Redmi Note 12</div>
+                <div id="tp-selected-hint" style="font-size: 0.9rem; color: #7dd3fc; margin-top: 0.25rem;">
+                  Обычно: Qualcomm EDL 9008 или MediaTek BROM — проверьте ревизию платы в карточке Chimera.
+                </div>
+              </div>
+
+              <div class="tp-result-actions">
+                <a id="tp-open-chimera-exact" class="btn btn-primary" href="https://www.google.com/search?q=site%3Achimeratool.com%2Fen%2Ftest-points+Xiaomi+Redmi+Note+12" target="_blank" rel="noopener">
+                  Найти карточку в Chimera →
+                </a>
+                <a id="tp-open-chimera-lib" class="btn btn-ghost-dark" href="https://chimeratool.com/en/test-points" target="_blank" rel="noopener">
+                  Открыть библиотеку Chimera + скопировать модель
+                </a>
+                <a id="tp-ask-tg" class="btn btn-tg" href="https://t.me/oraclebase" target="_blank" rel="noopener">
+                  Запросить точку в Telegram
+                </a>
+              </div>
+
+              <div id="tp-toast" class="tp-toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -352,8 +446,6 @@
       (function () {
         const buttons = document.querySelectorAll("[data-filter]");
         const sections = document.querySelectorAll("[data-chip]");
-        if (!buttons.length || !sections.length) return;
-
         buttons.forEach((btn) => {
           btn.addEventListener("click", () => {
             const filter = btn.getAttribute("data-filter");
@@ -365,6 +457,76 @@
             });
           });
         });
+
+        // Chimera Test Point model picker
+        const brandEl = document.getElementById("tp-brand");
+        const modelEl = document.getElementById("tp-model");
+        const titleEl = document.getElementById("tp-selected-title");
+        const hintEl = document.getElementById("tp-selected-hint");
+        const exactLink = document.getElementById("tp-open-chimera-exact");
+        const libLink = document.getElementById("tp-open-chimera-lib");
+        const tgLink = document.getElementById("tp-ask-tg");
+        const toastEl = document.getElementById("tp-toast");
+
+        const brandHints = {
+          Xiaomi: "Обычно: Qualcomm EDL 9008 (05C6:9008) или MediaTek BROM (0E8D:0003).",
+          Samsung: "Обычно: Download Mode (Odin), Qualcomm EDL 9008 или EUB (Exynos USB Booting).",
+          Huawei: "Обычно: Huawei USB COM 1.0 (12D1:3609) через TP → GND или Qualcomm EDL.",
+          Realme: "Обычно: MediaTek BROM, Unisoc SPD или Qualcomm EDL 9008.",
+          OPPO: "Обычно: MediaTek BROM или Qualcomm EDL 9008.",
+          Vivo: "Обычно: MediaTek BROM или Qualcomm EDL 9008.",
+          Tecno: "Обычно: MediaTek BROM (KCOL0 → GND) или Unisoc / SPD Download.",
+          Motorola: "Обычно: Qualcomm EDL 9008 или MediaTek BROM."
+        };
+
+        function updatePicker() {
+          if (!brandEl || !modelEl) return;
+          const brand = brandEl.value.trim();
+          const model = modelEl.value.trim();
+          const full = model ? `${brand} ${model}` : brand;
+
+          if (titleEl) titleEl.textContent = full;
+          if (hintEl) hintEl.textContent = brandHints[brand] || "Проверьте тип процессора и ревизию платы в карточке Chimera.";
+
+          const q = `site:chimeratool.com/en/test-points ${full}`;
+          if (exactLink) {
+            exactLink.href = "https://www.google.com/search?q=" + encodeURIComponent(q);
+          }
+
+          const tgUser = (window.GSMPLUS_CONFIG && window.GSMPLUS_CONFIG.telegramUsername) || "oraclebase";
+          const tgMsg = `Здравствуйте! Нужна точка тестпоинта для: ${full}`;
+          if (tgLink) {
+            tgLink.href = `https://t.me/${tgUser}?text=${encodeURIComponent(tgMsg)}`;
+          }
+        }
+
+        if (brandEl && modelEl) {
+          brandEl.addEventListener("change", updatePicker);
+          modelEl.addEventListener("input", updatePicker);
+
+          document.querySelectorAll(".tp-quick-chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+              brandEl.value = chip.getAttribute("data-brand") || "Xiaomi";
+              modelEl.value = chip.getAttribute("data-model") || "";
+              updatePicker();
+            });
+          });
+
+          if (libLink) {
+            libLink.addEventListener("click", () => {
+              const copyText = (modelEl.value.trim() || brandEl.value.trim());
+              if (navigator.clipboard && copyText) {
+                navigator.clipboard.writeText(copyText).then(() => {
+                  if (toastEl) {
+                    toastEl.textContent = `✓ Скопировано «${copyText}» — вставьте в поиск на странице Chimera.`;
+                  }
+                }).catch(() => {});
+              }
+            });
+          }
+
+          updatePicker();
+        }
       })();
     </script>
   </body>
