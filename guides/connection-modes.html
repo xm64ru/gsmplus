@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Инструкции по подключению устройств (EDL, BROM, Download, DFU) и база тестпоинтов — GSM+</title>
+    <meta
+      name="description"
+      content="Пошаговые инструкции по переводу телефонов в сервисные режимы по процессорам: Qualcomm EDL 9008, MediaTek BROM, Unisoc SPD, Samsung Download/EUB, Huawei Kirin USB COM 1.0, Apple DFU/Recovery. Подборка открытых баз тестпоинтов."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html">
+          <span class="logo-mark">G+</span>
+          <span class="logo-text">GSM<span>+</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="../index.html#services">Услуги и цены</a>
+          <a href="../services/moshenniki-icloud.html">От мошенников</a>
+          <a href="../services/remote-b2b.html">Удалённо / B2B</a>
+          <a href="connection-modes.html" style="color: #fff;">Инструкции</a>
+          <a href="../index.html#contacts">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-sm btn-ghost-dark btn-outline-phone" href="tel:+70000000000" data-phone-link data-phone-text>+7 (000) 000-00-00</a>
+          <a class="btn btn-sm btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Telegram 24/7</a>
+          <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumbs"><a href="../index.html">Главная</a> / <span>Инструкции по подключению и тестпоинты</span></div>
+          <span class="badge badge-dark">Для удалённых клиентов и мастеров B2B</span>
+          <h1>Подключение устройств в сервисные режимы по процессорам</h1>
+          <p>
+            Пошаговые инструкции для перевода смартфонов и планшетов в EDL 9008, BROM, Download,
+            EUB, USB COM 1.0, Fastboot, Recovery и DFU — плюс проверенные открытые базы тестпоинтов и утилит.
+          </p>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn btn-lg btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Не получается? Написать в Telegram</a>
+            <a class="btn btn-lg btn-ghost-dark" href="#testpoints">База тестпоинтов ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ИНСТРУКЦИИ ПО ПРОЦЕССОРАМ -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-primary">Выберите платформу</span>
+            <h2>Режимы подключения по типу процессора</h2>
+            <p>Фильтруйте по нужному чипсету или просматривайте все разделы подряд.</p>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Фильтр по процессорам">
+            <button class="tab-btn is-active" type="button" data-filter="all">Все платформы</button>
+            <button class="tab-btn" type="button" data-filter="qualcomm">Qualcomm</button>
+            <button class="tab-btn" type="button" data-filter="mediatek">MediaTek (MTK)</button>
+            <button class="tab-btn" type="button" data-filter="unisoc">Unisoc / SPD</button>
+            <button class="tab-btn" type="button" data-filter="samsung">Samsung (Exynos)</button>
+            <button class="tab-btn" type="button" data-filter="kirin">Huawei Kirin</button>
+            <button class="tab-btn" type="button" data-filter="apple">Apple (A/M-series)</button>
+          </div>
+
+          <div class="notice-box notice-warning" style="margin-top: 0; margin-bottom: 2rem;">
+            <strong>Техника безопасности при работе с Test Point:</strong> перед замыканием тестпоинта на массу (GND)
+            <strong>всегда отключайте шлейф АКБ</strong>. Используйте тонкий пинцет или провод, не замыкайте соседние SMD-элементы
+            и линии питания. Если сомневаетесь — лучше обратиться к мастеру.
+          </div>
+
+          <div style="display: grid; gap: 1.5rem;">
+            <!-- 1. QUALCOMM -->
+            <article class="card chip-section" data-chip="qualcomm">
+              <div class="card-top">
+                <h3>1. Qualcomm Snapdragon</h3>
+                <span class="badge badge-primary">EDL 9008 / Fastboot / DIAG</span>
+              </div>
+              <p class="card-text">Используется в большинстве моделей Xiaomi/Redmi/POCO, Samsung (часть линеек), OnePlus, Realme, OPPO, Vivo, Motorola.</p>
+              <div class="grid-3">
+                <div>
+                  <strong>Fastboot / Bootloader</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Выключите телефон полностью</li>
+                    <li>Зажмите <code>Vol−</code> + <code>Power</code> до логотипа Fastboot / Bootloader</li>
+                    <li>Подключите USB-кабель к ПК</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>EDL 9008 (Emergency Download)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Через ADB: <code>adb reboot edl</code></li>
+                    <li>Через Fastboot: <code>fastboot oem edl</code> (если разрешено)</li>
+                    <li>Аппаратно: зажать <code>Vol+</code> + <code>Vol−</code> и вставить кабель (часть моделей)</li>
+                    <li>Test Point: отключить АКБ, замкнуть две точки EDL пинцетом и подключить USB</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Проверка в Windows</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Диспетчер устройств → Порты (COM и LPT)</li>
+                    <li>Ищите <code>Qualcomm HS-USB QDLoader 9008</code></li>
+                    <li>VID/PID: <code>05C6:9008</code></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. MEDIATEK -->
+            <article class="card chip-section" data-chip="mediatek">
+              <div class="card-top">
+                <h3>2. MediaTek (MTK / Helio / Dimensity)</h3>
+                <span class="badge badge-primary">BROM / Preloader / Meta</span>
+              </div>
+              <p class="card-text">Массово встречается в Xiaomi/Redmi/POCO, Tecno, Infinix, Realme, OPPO, Vivo, Samsung A-серии.</p>
+              <div class="grid-3">
+                <div>
+                  <strong>BROM (BootROM Mode)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Полностью выключите устройство (при необходимости — передёрните АКБ)</li>
+                    <li>Зажмите <code>Vol+</code> + <code>Vol−</code> (иногда только <code>Vol−</code> или <code>Vol+</code>)</li>
+                    <li>Не отпуская кнопки, подключите USB-кабель</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>BROM через Test Point</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Если кнопки заблокированы новым патчем безопасности</li>
+                    <li>Отключите шлейф АКБ, замкните точку <code>KCOL0</code> / <code>DAT0</code> / <code>CLK</code> на GND</li>
+                    <li>Подключите кабель, через 1–2 сек уберите пинцет</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Проверка в Windows</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>BROM: <code>MediaTek USB Port</code> (<code>0E8D:0003</code>)</li>
+                    <li>Preloader: <code>MediaTek PreLoader USB VCOM</code> (<code>0E8D:2000</code>)</li>
+                    <li>Порт часто держится 2–3 секунды — софт нужно запустить заранее</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. UNISOC -->
+            <article class="card chip-section" data-chip="unisoc">
+              <div class="card-top">
+                <h3>3. Unisoc / Spreadtrum (SPD / Tiger)</h3>
+                <span class="badge badge-primary">Download / FDL / BootROM</span>
+              </div>
+              <p class="card-text">Часто ставится в бюджетные Realme, Tecno, Infinix, ZTE, Itel, Samsung A03 Core и планшеты.</p>
+              <div class="grid-3">
+                <div>
+                  <strong>Режим прошивки (Download / BootROM)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Полностью выключите аппарат (подождите 10 сек)</li>
+                    <li>Зажмите <code>Vol−</code> (на части моделей <code>Vol+</code> или обе громкости)</li>
+                    <li>Подключите USB-кабель к ПК</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Если не определяется</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Установите актуальные драйверы Unisoc / SPD</li>
+                    <li>Смените USB-порт на задний порт материнской платы</li>
+                    <li>Используйте Test Point (для конкретной модели из базы ниже)</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Проверка в Windows</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>В Портах (COM и LPT) появляется <code>SPRD U2S Diag</code></li>
+                    <li>Или <code>SCI USB2Serial</code></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. SAMSUNG -->
+            <article class="card chip-section" data-chip="samsung">
+              <div class="card-top">
+                <h3>4. Samsung (Exynos / Qualcomm / MTK)</h3>
+                <span class="badge badge-primary">Download / EUB / Recovery</span>
+              </div>
+              <p class="card-text">Стандартные сервисные режимы для всей линейки Galaxy A, M, S, Note, Z и планшетов Tab.</p>
+              <div class="grid-3">
+                <div>
+                  <strong>Download Mode (Odin)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Полностью выключите смартфон</li>
+                    <li>Зажмите <code>Vol+</code> + <code>Vol−</code> и вставьте USB-кабель, подключённый к ПК</li>
+                    <li>На бирюзовом экране нажмите <code>Vol+</code> (Continue)</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Recovery & EUB (Test Point)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Recovery: подключите кабель к ПК, зажмите <code>Vol+</code> + <code>Power</code></li>
+                    <li>EUB (Exynos USB Booting): для моделей без реакции — замыкание Test Point на GND при отключённой АКБ</li>
+                    <li>На части старых патчей работает тест-меню <code>*#0*#</code> (ADB/MTP)</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Проверка в Windows</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Download: <code>SAMSUNG Mobile USB Modem</code></li>
+                    <li>EUB: <code>EXYNOS USB Booting</code> / <code>Sec Boot</code></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. HUAWEI KIRIN -->
+            <article class="card chip-section" data-chip="kirin">
+              <div class="card-top">
+                <h3>5. HiSilicon Kirin (Huawei / Honor)</h3>
+                <span class="badge badge-primary">USB COM 1.0 / Fastboot</span>
+              </div>
+              <p class="card-text">Используется на многих моделях Huawei и Honor (Kirin 710, 810, 820, 970, 980, 990 и др.).</p>
+              <div class="grid-3">
+                <div>
+                  <strong>Fastboot / Rescue Mode</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Выключите телефон</li>
+                    <li>Зажмите <code>Vol−</code> и подключите USB-кабель к ПК</li>
+                    <li>Появится белый экран с зелёным роботом</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Huawei USB COM 1.0 (Test Point)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Снимите заднюю крышку и отключите шлейф АКБ</li>
+                    <li>Замкните точку Test Point на GND (экран/корпус)</li>
+                    <li>Подключите кабель к ПК — через 2 секунды уберите пинцет</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Проверка в Windows</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Диспетчер устройств → Порты (COM и LPT)</li>
+                    <li>Ищите <code>Huawei USB COM 1.0</code></li>
+                    <li>VID/PID: <code>12D1:3609</code></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. APPLE -->
+            <article class="card chip-section" data-chip="apple">
+              <div class="card-top">
+                <h3>6. Apple A-series / M-series (iPhone / iPad)</h3>
+                <span class="badge badge-primary">Recovery / DFU / Diag</span>
+              </div>
+              <p class="card-text">Базовые режимы восстановления и диагностики для всех поколений iPhone и iPad.</p>
+              <div class="grid-3">
+                <div>
+                  <strong>Recovery Mode (iPhone 8–16)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Подключите iPhone к ПК (кабель Lightning / USB-C)</li>
+                    <li>Коротко нажмите <code>Vol+</code>, затем коротко <code>Vol−</code></li>
+                    <li>Удерживайте боковую кнопку <code>Power</code> до значка кабеля/ПК</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>DFU Mode (iPhone 8–16)</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li>Подключите к ПК: коротко <code>Vol+</code>, коротко <code>Vol−</code></li>
+                    <li>Зажмите <code>Power</code> на 10 сек (экран погаснет)</li>
+                    <li>Добавьте <code>Vol−</code> (держите обе 5 сек), затем отпустите только <code>Power</code></li>
+                    <li>Держите <code>Vol−</code> ещё 10 сек — экран должен остаться полностью чёрным</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>Более старые модели</strong>
+                  <ul class="clean-list" style="margin-top: 0.4rem;">
+                    <li><strong>iPhone 7/7+:</strong> <code>Vol−</code> + <code>Power</code> (8–10 сек), затем только <code>Vol−</code></li>
+                    <li><strong>iPhone 6s и старше:</strong> <code>Home</code> + <code>Power</code> (8–10 сек), затем только <code>Home</code></li>
+                    <li>Проверка: iTunes / Finder / 3uTools увидят устройство в DFU</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- БАЗА ТЕСТПОИНТОВ В ОТКРЫТОМ ДОСТУПЕ -->
+      <section class="section section-alt" id="testpoints">
+        <div class="container">
+          <div class="section-head">
+            <span class="badge badge-success">Открытый доступ</span>
+            <h2>База тестпоинтов и открытых утилит (EDL / BROM / ISP)</h2>
+            <p>
+              Единого «официального» репозитория со всеми платами нет из-за авторских прав производителей, поэтому
+              мастера используют комбинацию следующих проверенных открытых баз и GitHub-проектов.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <a class="card" href="https://chimeratool.com/en/test-points" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">TP</span>
+                <span class="badge badge-success">Веб-база</span>
+              </div>
+              <h3>Chimera Tool Test Points Library</h3>
+              <p class="card-text">Крупная онлайн-библиотека фото плат и точек тестпоинта (Samsung, Xiaomi, Huawei, Vivo, Oppo, Motorola и др.).</p>
+              <span class="card-footer-link">Открыть базу →</span>
+            </a>
+
+            <a class="card" href="https://egsmtool.com/" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">HD</span>
+                <span class="badge badge-success">1 400+ схем</span>
+              </div>
+              <h3>E-GSM Tool Test Points</h3>
+              <p class="card-text">Каталог HD-схем для EDL 9008, MediaTek BROM и ISP pinout (eMMC / UFS) по популярным Android-моделям.</p>
+              <span class="card-footer-link">Перейти на сайт →</span>
+            </a>
+
+            <a class="card" href="https://4pda.to/" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">4P</span>
+                <span class="badge badge-primary">RU-сообщество</span>
+              </div>
+              <h3>Форум 4PDA</h3>
+              <p class="card-text">Русскоязычные темы по конкретным моделям: фото тестпоинтов, драйверы и инструкции по раскирпичиванию.</p>
+              <span class="card-footer-link">Поиск на 4PDA →</span>
+            </a>
+
+            <a class="card" href="https://xdaforums.com/" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">XD</span>
+                <span class="badge badge-primary">EN-сообщество</span>
+              </div>
+              <h3>XDA Forums</h3>
+              <p class="card-text">Крупный архив веток с тегами <code>[UNBRICK]</code>, <code>EDL test point</code> и <code>BROM KCOL0</code> по редким моделям.</p>
+              <span class="card-footer-link">Перейти на XDA →</span>
+            </a>
+
+            <a class="card" href="https://github.com/bkerler/edl" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">Q</span>
+                <span class="badge badge-primary">Open Source</span>
+              </div>
+              <h3>GitHub: bkerler/edl</h3>
+              <p class="card-text">Стандартная открытая утилита для работы с Qualcomm EDL (Firehose / Sahara / Streaming) на Python.</p>
+              <span class="card-footer-link">Открыть репозиторий →</span>
+            </a>
+
+            <a class="card" href="https://github.com/bkerler/Loaders" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">FL</span>
+                <span class="badge badge-primary">Open Source</span>
+              </div>
+              <h3>GitHub: bkerler/Loaders</h3>
+              <p class="card-text">Открытая коллекция Firehose-лоадеров (<code>.mbn</code> / <code>.elf</code>) для устройств на процессорах Qualcomm.</p>
+              <span class="card-footer-link">Открыть репозиторий →</span>
+            </a>
+
+            <a class="card" href="https://github.com/bkerler/mtkclient" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">M</span>
+                <span class="badge badge-primary">Open Source</span>
+              </div>
+              <h3>GitHub: bkerler/mtkclient</h3>
+              <p class="card-text">Открытый инструмент для работы с MediaTek BROM: диагностика, резервные копии и восстановление разделов.</p>
+              <span class="card-footer-link">Открыть репозиторий →</span>
+            </a>
+
+            <a class="card" href="https://github.com/strongtz/edl-ng" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="card-icon">NG</span>
+                <span class="badge badge-primary">Open Source</span>
+              </div>
+              <h3>GitHub: strongtz/edl-ng</h3>
+              <p class="card-text">Современный кроссплатформенный клиент для взаимодействия со смартфонами в режиме Qualcomm EDL 9008.</p>
+              <span class="card-footer-link">Открыть репозиторий →</span>
+            </a>
+
+            <article class="card card-dark">
+              <div class="card-top">
+                <span class="card-icon" style="background: rgba(56,189,248,0.18); color:#7dd3fc;">?</span>
+                <span class="badge badge-dark">Помощь</span>
+              </div>
+              <h3>Не нашли тестпоинт вашей модели?</h3>
+              <p class="card-text">Пришлите точную модель и фото платы в Telegram — подскажем нужную точку и режим подключения для удалённой работы.</p>
+              <a class="card-footer-link" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link style="color:#7dd3fc;">Написать в Telegram →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top: 0; padding-top: 0;">
+          <span>© 2026 GSM+ • Саратов, ул. Рахова, 58/60 • Удалённо по всему миру</span>
+          <a href="../index.html">← На главную</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-cta-bar" aria-label="Быстрая связь">
+      <a class="btn btn-sm btn-tg" href="https://t.me/gsmplus_saratov" target="_blank" rel="noopener" data-tg-link>Telegram 24/7</a>
+      <a class="btn btn-sm btn-primary" href="tel:+70000000000" data-phone-link>Позвонить</a>
+    </div>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      (function () {
+        const buttons = document.querySelectorAll("[data-filter]");
+        const sections = document.querySelectorAll("[data-chip]");
+        if (!buttons.length || !sections.length) return;
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+            buttons.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            sections.forEach((sec) => {
+              const show = filter === "all" || sec.getAttribute("data-chip") === filter;
+              sec.hidden = !show;
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
