@@ -997,6 +997,170 @@ code {
   color: #e2e8f0;
 }
 
+/* Animated Connection Mode Diagrams
+   -------------------------------------------------------------------------- */
+.mode-anim-wrap {
+  margin-top: 0.4rem;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  overflow: hidden;
+}
+
+.mode-anim {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mode-anim text {
+  font-family: var(--mono);
+  user-select: none;
+}
+
+.mode-anim-caption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
+  font-family: var(--mono);
+}
+
+@keyframes gsmBtnPulse {
+  0%, 100% { fill: #334155; stroke: #475569; }
+  35%, 65% { fill: #2563eb; stroke: #93c5fd; }
+}
+
+@keyframes gsmBtnPulseFast {
+  0%, 18%, 100% { fill: #334155; stroke: #475569; }
+  6%, 12% { fill: #38bdf8; stroke: #e0f2fe; }
+}
+
+@keyframes gsmDfuVolDown {
+  0%, 16%, 28%, 48%, 94%, 100% { fill: #334155; stroke: #475569; }
+  20%, 24% { fill: #38bdf8; stroke: #e0f2fe; }
+  54%, 88% { fill: #0ea5e9; stroke: #bae6fd; }
+}
+
+@keyframes gsmBtnHold {
+  0%, 40%, 100% { fill: #334155; stroke: #475569; }
+  46%, 72% { fill: #2563eb; stroke: #93c5fd; }
+}
+
+@keyframes gsmBtnVolHold {
+  0%, 54%, 100% { fill: #334155; stroke: #475569; }
+  60%, 88% { fill: #0ea5e9; stroke: #bae6fd; }
+}
+
+@keyframes gsmCableSlide {
+  0%, 18% { transform: translateY(22px); opacity: 0.35; }
+  42%, 82% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(22px); opacity: 0.35; }
+}
+
+@keyframes gsmPortBlink {
+  0%, 46% { fill: #1e293b; stroke: #334155; }
+  56%, 84% { fill: rgba(16, 185, 129, 0.22); stroke: #34d399; }
+  100% { fill: #1e293b; stroke: #334155; }
+}
+
+@keyframes gsmPortText {
+  0%, 46% { fill: #64748b; }
+  56%, 84% { fill: #6ee7b7; }
+  100% { fill: #64748b; }
+}
+
+@keyframes gsmTpSpark {
+  0%, 14%, 52%, 100% { opacity: 0; transform: scale(0.6); }
+  26%, 40% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes gsmTweezer {
+  0%, 8% { transform: translate(12px, -10px); opacity: 0.45; }
+  22%, 48% { transform: translate(0, 0); opacity: 1; }
+  65%, 100% { transform: translate(12px, -10px); opacity: 0.45; }
+}
+
+@keyframes gsmScreenGlow {
+  0%, 44% { fill: #0f172a; }
+  55%, 85% { fill: #0c4a6e; }
+  100% { fill: #0f172a; }
+}
+
+@keyframes gsmStepBar {
+  0% { stroke-dashoffset: 438; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.anim-btn-hold {
+  animation: gsmBtnPulse 3.6s ease-in-out infinite;
+}
+
+.anim-cable {
+  animation: gsmCableSlide 3.6s ease-in-out infinite;
+}
+
+.anim-port-box {
+  animation: gsmPortBlink 3.6s ease-in-out infinite;
+}
+
+.anim-port-text {
+  animation: gsmPortText 3.6s ease-in-out infinite;
+}
+
+.anim-tweezer {
+  animation: gsmTweezer 3.6s ease-in-out infinite;
+}
+
+.anim-tp-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gsmTpSpark 3.6s ease-in-out infinite;
+}
+
+.anim-screen-dl {
+  animation: gsmScreenGlow 3.6s ease-in-out infinite;
+}
+
+.anim-dfu-vup {
+  animation: gsmBtnPulseFast 5.4s ease-in-out infinite;
+}
+
+.anim-dfu-vdn {
+  animation: gsmDfuVolDown 5.4s ease-in-out infinite;
+}
+
+.anim-dfu-pwr {
+  animation: gsmBtnHold 5.4s ease-in-out infinite;
+}
+
+.anim-dfu-vdn-hold {
+  animation: gsmBtnVolHold 5.4s ease-in-out infinite;
+}
+
+.anim-progress {
+  stroke-dasharray: 438;
+  animation: gsmStepBar 5.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-btn-hold,
+  .anim-cable,
+  .anim-port-box,
+  .anim-port-text,
+  .anim-tweezer,
+  .anim-tp-spark,
+  .anim-screen-dl,
+  .anim-dfu-vup,
+  .anim-dfu-vdn,
+  .anim-dfu-pwr,
+  .anim-dfu-vdn-hold,
+  .anim-progress {
+    animation: none;
+  }
+}
+
 /* Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 980px) {
