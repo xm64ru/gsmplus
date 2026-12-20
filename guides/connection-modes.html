@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Инструкции по подключению устройств (EDL, BROM, Download, DFU) и база тестпоинтов — GSM+</title>
+    <title>Инструкции по подключению устройств (EDL, BROM, Download, DFU) — GSM+</title>
     <meta
       name="description"
-      content="Пошаговые инструкции по переводу телефонов в сервисные режимы по процессорам: Qualcomm EDL 9008, MediaTek BROM, Unisoc SPD, Samsung Download/EUB, Huawei Kirin USB COM 1.0, Apple DFU/Recovery. Подборка открытых баз тестпоинтов."
+      content="Пошаговые инструкции по переводу телефонов в сервисные режимы по процессорам: Qualcomm EDL 9008, MediaTek BROM, Unisoc SPD, Samsung Download/EUB, Huawei Kirin USB COM 1.0, Apple DFU/Recovery."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,16 +43,15 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <div class="breadcrumbs"><a href="../index.html">Главная</a> / <span>Инструкции по подключению и тестпоинты</span></div>
+          <div class="breadcrumbs"><a href="../index.html">Главная</a> / <span>Инструкции по подключению</span></div>
           <span class="badge badge-dark">Для удалённых клиентов и мастеров B2B</span>
           <h1>Подключение устройств в сервисные режимы по процессорам</h1>
           <p>
-            Пошаговые инструкции для перевода смартфонов и планшетов в EDL 9008, BROM, Download,
-            EUB, USB COM 1.0, Fastboot, Recovery и DFU — плюс проверенные открытые базы тестпоинтов и утилит.
+            Пошаговые инструкции и видео-анимации для перевода смартфонов и планшетов в EDL 9008, BROM, Download,
+            EUB, USB COM 1.0, Fastboot, Recovery и DFU.
           </p>
           <div class="hero-actions" style="margin-bottom: 0;">
             <a class="btn btn-lg btn-tg" href="https://t.me/oraclebase" target="_blank" rel="noopener" data-tg-link>Не получается? Написать в Telegram</a>
-            <a class="btn btn-lg btn-ghost-dark" href="#testpoints">База тестпоинтов ↓</a>
           </div>
         </div>
       </section>
@@ -327,112 +326,6 @@
                   </ul>
                 </div>
               </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- БАЗА ТЕСТПОИНТОВ В ОТКРЫТОМ ДОСТУПЕ -->
-      <section class="section section-alt" id="testpoints">
-        <div class="container">
-          <div class="section-head">
-            <span class="badge badge-success">Открытый доступ</span>
-            <h2>База тестпоинтов и открытых утилит (EDL / BROM / ISP)</h2>
-            <p>
-              Единого «официального» репозитория со всеми платами нет из-за авторских прав производителей, поэтому
-              мастера используют комбинацию следующих проверенных открытых баз и GitHub-проектов.
-            </p>
-          </div>
-
-          <div class="grid-3">
-            <a class="card" href="https://chimeratool.com/en/test-points" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">TP</span>
-                <span class="badge badge-success">Веб-база</span>
-              </div>
-              <h3>Chimera Tool Test Points Library</h3>
-              <p class="card-text">Крупная онлайн-библиотека фото плат и точек тестпоинта (Samsung, Xiaomi, Huawei, Vivo, Oppo, Motorola и др.).</p>
-              <span class="card-footer-link">Открыть базу →</span>
-            </a>
-
-            <a class="card" href="https://egsmtool.com/" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">HD</span>
-                <span class="badge badge-success">1 400+ схем</span>
-              </div>
-              <h3>E-GSM Tool Test Points</h3>
-              <p class="card-text">Каталог HD-схем для EDL 9008, MediaTek BROM и ISP pinout (eMMC / UFS) по популярным Android-моделям.</p>
-              <span class="card-footer-link">Перейти на сайт →</span>
-            </a>
-
-            <a class="card" href="https://4pda.to/" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">4P</span>
-                <span class="badge badge-primary">RU-сообщество</span>
-              </div>
-              <h3>Форум 4PDA</h3>
-              <p class="card-text">Русскоязычные темы по конкретным моделям: фото тестпоинтов, драйверы и инструкции по раскирпичиванию.</p>
-              <span class="card-footer-link">Поиск на 4PDA →</span>
-            </a>
-
-            <a class="card" href="https://xdaforums.com/" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">XD</span>
-                <span class="badge badge-primary">EN-сообщество</span>
-              </div>
-              <h3>XDA Forums</h3>
-              <p class="card-text">Крупный архив веток с тегами <code>[UNBRICK]</code>, <code>EDL test point</code> и <code>BROM KCOL0</code> по редким моделям.</p>
-              <span class="card-footer-link">Перейти на XDA →</span>
-            </a>
-
-            <a class="card" href="https://github.com/bkerler/edl" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">Q</span>
-                <span class="badge badge-primary">Open Source</span>
-              </div>
-              <h3>GitHub: bkerler/edl</h3>
-              <p class="card-text">Стандартная открытая утилита для работы с Qualcomm EDL (Firehose / Sahara / Streaming) на Python.</p>
-              <span class="card-footer-link">Открыть репозиторий →</span>
-            </a>
-
-            <a class="card" href="https://github.com/bkerler/Loaders" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">FL</span>
-                <span class="badge badge-primary">Open Source</span>
-              </div>
-              <h3>GitHub: bkerler/Loaders</h3>
-              <p class="card-text">Открытая коллекция Firehose-лоадеров (<code>.mbn</code> / <code>.elf</code>) для устройств на процессорах Qualcomm.</p>
-              <span class="card-footer-link">Открыть репозиторий →</span>
-            </a>
-
-            <a class="card" href="https://github.com/bkerler/mtkclient" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">M</span>
-                <span class="badge badge-primary">Open Source</span>
-              </div>
-              <h3>GitHub: bkerler/mtkclient</h3>
-              <p class="card-text">Открытый инструмент для работы с MediaTek BROM: диагностика, резервные копии и восстановление разделов.</p>
-              <span class="card-footer-link">Открыть репозиторий →</span>
-            </a>
-
-            <a class="card" href="https://github.com/strongtz/edl-ng" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="card-icon">NG</span>
-                <span class="badge badge-primary">Open Source</span>
-              </div>
-              <h3>GitHub: strongtz/edl-ng</h3>
-              <p class="card-text">Современный кроссплатформенный клиент для взаимодействия со смартфонами в режиме Qualcomm EDL 9008.</p>
-              <span class="card-footer-link">Открыть репозиторий →</span>
-            </a>
-
-            <article class="card card-dark">
-              <div class="card-top">
-                <span class="card-icon" style="background: rgba(56,189,248,0.18); color:#7dd3fc;">?</span>
-                <span class="badge badge-dark">Помощь</span>
-              </div>
-              <h3>Не нашли тестпоинт вашей модели?</h3>
-              <p class="card-text">Пришлите точную модель и фото платы в Telegram — подскажем нужную точку и режим подключения для удалённой работы.</p>
-              <a class="card-footer-link" href="https://t.me/oraclebase" target="_blank" rel="noopener" data-tg-link style="color:#7dd3fc;">Написать в Telegram →</a>
             </article>
           </div>
         </div>
