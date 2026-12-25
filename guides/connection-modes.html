@@ -335,12 +335,12 @@
       <section class="section section-alt" id="egsm-picker">
         <div class="container">
           <div class="section-head">
-            <span class="badge badge-success">Просмотр схем • E-GSM Tool</span>
-            <h2>Выбор модели и загрузка схемы тестпоинта</h2>
+            <span class="badge badge-success">Мгновенный поиск • 1 460 моделей</span>
+            <h2>Поиск модели и схема тестпоинта (E-GSM Tool)</h2>
             <p>
-              Выберите модель из проверенных или введите бренд/модель — можно сразу загрузить схему по ID из
-              <a href="https://egsmtool.com/testpoints" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">egsmtool.com/testpoints</a>
-              (формат <code>/testpoints/image/{ID}?v=5</code>).
+              Быстрый клиентский поиск по <strong>1 460 моделям и 28 брендам</strong> из каталога
+              <a href="https://egsmtool.com/testpoints" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">egsmtool.com/testpoints</a>.
+              Ищите по названию или коду платы (например, <code>A54</code>, <code>CPH2239</code>, <code>SM-A546</code>).
             </p>
           </div>
 
@@ -349,70 +349,34 @@
               <div class="field">
                 <label for="tp-brand">Бренд</label>
                 <select id="tp-brand">
-                  <option value="Samsung">Samsung</option>
-                  <option value="Xiaomi">Xiaomi / Redmi / POCO</option>
-                  <option value="Huawei">Huawei / Honor</option>
-                  <option value="Realme">Realme</option>
-                  <option value="OPPO">OPPO</option>
-                  <option value="Vivo">Vivo</option>
-                  <option value="Tecno">Tecno / Infinix</option>
-                  <option value="Motorola">Motorola</option>
+                  <option value="">Все бренды (28)</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="tp-model">Модель (или код SM-A546E и т. д.)</label>
+                <label for="tp-model">Поиск модели или кода</label>
                 <input
                   id="tp-model"
-                  type="text"
-                  list="tp-models-list"
-                  value="Galaxy A54 5G"
-                  placeholder="Например, Galaxy A54 5G, Redmi Note 12..."
+                  type="search"
+                  value="A54"
+                  placeholder="Например, A54, Redmi Note 12, SM-A546..."
+                  autocomplete="off"
                 />
-                <datalist id="tp-models-list">
-                  <option value="Galaxy A54 5G"></option>
-                  <option value="Galaxy A32"></option>
-                  <option value="Galaxy A14"></option>
-                  <option value="Redmi Note 12"></option>
-                  <option value="Redmi Note 11"></option>
-                  <option value="POCO X3 Pro"></option>
-                  <option value="Honor X8"></option>
-                  <option value="Realme C55"></option>
-                  <option value="Tecno Spark 10"></option>
-                </datalist>
-              </div>
-
-              <div class="field field-full">
-                <label for="tp-id">ID схемы на egsmtool.com/testpoints/<strong>{ID}</strong> (необязательно — для мгновенного предпросмотра)</label>
-                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                  <input
-                    id="tp-id"
-                    type="text"
-                    inputmode="numeric"
-                    value="226"
-                    placeholder="Например, 226"
-                    style="max-width: 220px;"
-                  />
-                  <button id="tp-load-id" class="btn btn-primary" type="button">Загрузить схему</button>
-                </div>
               </div>
             </div>
 
-            <div class="tp-chip-row" aria-label="Быстрый выбор">
-              <button class="tp-quick-chip" type="button" data-brand="Samsung" data-model="Galaxy A54 5G" data-id="226">Samsung Galaxy A54 5G (ID 226)</button>
-              <button class="tp-quick-chip" type="button" data-brand="Xiaomi" data-model="Redmi Note 12" data-id="">Xiaomi Redmi Note 12</button>
-              <button class="tp-quick-chip" type="button" data-brand="Xiaomi" data-model="POCO X3 Pro" data-id="">POCO X3 Pro</button>
-              <button class="tp-quick-chip" type="button" data-brand="Samsung" data-model="Galaxy A14" data-id="">Samsung Galaxy A14</button>
-              <button class="tp-quick-chip" type="button" data-brand="Huawei" data-model="Honor X8" data-id="">Honor X8</button>
-              <button class="tp-quick-chip" type="button" data-brand="Realme" data-model="C55" data-id="">Realme C55</button>
+            <div class="tp-results-meta">
+              <span id="tp-count">Загрузка базы моделей...</span>
+              <span style="font-size: 0.8rem;">Кликните по модели для предпросмотра схемы</span>
             </div>
+            <div id="tp-results-list" class="tp-results-list" aria-label="Результаты поиска"></div>
 
             <div class="tp-result-box">
               <div>
                 <div style="font-size: 0.85rem; color: #94a3b8;">Выбранное устройство</div>
                 <div id="tp-selected-title" style="font-size: 1.25rem; font-weight: 700; margin-top: 0.15rem;">Samsung Galaxy A54 5G</div>
                 <div id="tp-selected-hint" style="font-size: 0.9rem; color: #7dd3fc; margin-top: 0.25rem;">
-                  Обычно: Download Mode (Odin), Qualcomm EDL 9008 или EUB (Exynos USB Booting).
+                  ID 226 • Источник: egsmtool.com/testpoints/226
                 </div>
               </div>
 
@@ -434,11 +398,8 @@
                 <a id="tp-open-page" class="btn btn-primary" href="https://egsmtool.com/testpoints/226" target="_blank" rel="noopener">
                   Открыть схему в E-GSM Tool →
                 </a>
-                <a id="tp-search-egsm" class="btn btn-ghost-dark" href="https://www.google.com/search?q=site%3Aegsmtool.com%2Ftestpoints+Samsung+Galaxy+A54+5G" target="_blank" rel="noopener">
-                  Найти модель на egsmtool.com
-                </a>
                 <a id="tp-ask-tg" class="btn btn-tg" href="https://t.me/oraclebase" target="_blank" rel="noopener">
-                  Запросить точку в Telegram
+                  Запросить помощь в Telegram
                 </a>
               </div>
 
@@ -481,85 +442,93 @@
           });
         });
 
-        // E-GSM Tool Test Point viewer & model picker
+        // E-GSM Tool instant client-side search (1,460 models from egsm-testpoints.json)
         const brandEl = document.getElementById("tp-brand");
         const modelEl = document.getElementById("tp-model");
-        const idEl = document.getElementById("tp-id");
-        const loadBtn = document.getElementById("tp-load-id");
+        const countEl = document.getElementById("tp-count");
+        const listEl = document.getElementById("tp-results-list");
         const titleEl = document.getElementById("tp-selected-title");
         const hintEl = document.getElementById("tp-selected-hint");
-        const previewBox = document.getElementById("tp-preview-box");
         const previewImg = document.getElementById("tp-preview-img");
         const previewFallback = document.getElementById("tp-preview-fallback");
         const openPageLink = document.getElementById("tp-open-page");
-        const searchLink = document.getElementById("tp-search-egsm");
         const tgLink = document.getElementById("tp-ask-tg");
         const toastEl = document.getElementById("tp-toast");
 
-        const brandHints = {
-          Samsung: "Обычно: Download Mode (Odin), Qualcomm EDL 9008 или EUB (Exynos USB Booting).",
-          Xiaomi: "Обычно: Qualcomm EDL 9008 (05C6:9008) или MediaTek BROM (0E8D:0003).",
-          Huawei: "Обычно: Huawei USB COM 1.0 (12D1:3609) через TP → GND или Qualcomm EDL.",
-          Realme: "Обычно: MediaTek BROM, Unisoc SPD или Qualcomm EDL 9008.",
-          OPPO: "Обычно: MediaTek BROM или Qualcomm EDL 9008.",
-          Vivo: "Обычно: MediaTek BROM или Qualcomm EDL 9008.",
-          Tecno: "Обычно: MediaTek BROM (KCOL0 → GND) или Unisoc / SPD Download.",
-          Motorola: "Обычно: Qualcomm EDL 9008 или MediaTek BROM."
-        };
+        let allItems = [];
+        let activeId = 226;
 
-        function loadDiagramById(rawId, label) {
-          const cleanId = (rawId || "").toString().replace(/\D+/g, "");
-          if (!previewBox || !previewImg || !previewFallback) return;
-
-          if (!cleanId) {
-            previewBox.hidden = true;
-            if (openPageLink) openPageLink.href = "https://egsmtool.com/testpoints";
-            if (toastEl) toastEl.textContent = "Укажите ID схемы из адреса egsmtool.com/testpoints/{ID} или нажмите «Найти модель».";
-            return;
-          }
-
-          previewBox.hidden = false;
-          previewImg.hidden = false;
-          previewImg.classList.remove("is-zoomed");
-          previewFallback.hidden = true;
-          previewImg.alt = `Схема тестпоинта ${label} (ID ${cleanId}, E-GSM Tool)`;
-          previewImg.src = `https://egsmtool.com/testpoints/image/${cleanId}?v=5`;
-          if (openPageLink) openPageLink.href = `https://egsmtool.com/testpoints/${cleanId}`;
-          if (toastEl) toastEl.textContent = `Загрузка схемы ID ${cleanId} с egsmtool.com... (клик по картинке — зум)`;
-        }
-
-        function updatePicker(shouldLoadImage) {
-          if (!brandEl || !modelEl) return;
-          const brand = brandEl.value.trim();
-          const model = modelEl.value.trim();
-          const full = model ? `${brand} ${model}` : brand;
-
-          if (titleEl) titleEl.textContent = full;
-          if (hintEl) hintEl.textContent = brandHints[brand] || "Проверьте тип процессора и ревизию платы в карточке E-GSM Tool.";
-
-          const q = `site:egsmtool.com/testpoints ${full}`;
-          if (searchLink) {
-            searchLink.href = "https://www.google.com/search?q=" + encodeURIComponent(q);
-          }
+        function selectItem(item) {
+          if (!item) return;
+          activeId = item.id;
+          const label = [item.brand, item.name].filter(Boolean).join(" ").trim() || `ID ${item.id}`;
+          if (titleEl) titleEl.textContent = label;
+          if (hintEl) hintEl.textContent = `ID ${item.id}${item.code ? " • " + item.code : ""} • egsmtool.com/testpoints/${item.id}`;
+          if (openPageLink) openPageLink.href = item.url;
 
           const tgUser = (window.GSMPLUS_CONFIG && window.GSMPLUS_CONFIG.telegramUsername) || "oraclebase";
-          const tgMsg = `Здравствуйте! Нужна схема тестпоинта для: ${full}`;
-          if (tgLink) {
-            tgLink.href = `https://t.me/${tgUser}?text=${encodeURIComponent(tgMsg)}`;
-          }
+          const tgMsg = `Здравствуйте! Нужна помощь по тестпоинту: ${label} (ID ${item.id})`;
+          if (tgLink) tgLink.href = `https://t.me/${tgUser}?text=${encodeURIComponent(tgMsg)}`;
 
-          if (shouldLoadImage && idEl) {
-            loadDiagramById(idEl.value, full);
+          if (previewImg && previewFallback) {
+            previewImg.hidden = false;
+            previewImg.classList.remove("is-zoomed");
+            previewFallback.hidden = true;
+            previewImg.alt = `Схема тестпоинта ${label} (E-GSM Tool)`;
+            previewImg.src = item.image;
           }
+          if (toastEl) toastEl.textContent = "Загрузка схемы... (клик по картинке — увеличение)";
+
+          if (listEl) {
+            listEl.querySelectorAll(".tp-result-item").forEach((el) => {
+              el.classList.toggle("is-active", Number(el.getAttribute("data-id")) === item.id);
+            });
+          }
+        }
+
+        function renderResults() {
+          if (!listEl || !countEl) return;
+          const brand = brandEl ? brandEl.value : "";
+          const q = (modelEl ? modelEl.value : "").trim().toLowerCase();
+          const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+          const matches = allItems.filter((item) => {
+            if (brand && item.brand !== brand) return false;
+            if (!terms.length) return true;
+            const hay = item.search || `${item.brand} ${item.name} ${item.code}`.toLowerCase();
+            return terms.every((t) => hay.includes(t));
+          });
+
+          const shown = matches.slice(0, 48);
+          countEl.textContent =
+            matches.length > shown.length
+              ? `Найдено: ${matches.length} (показаны первые ${shown.length} — уточните запрос)`
+              : `Найдено: ${matches.length}`;
+
+          listEl.innerHTML = "";
+          const frag = document.createDocumentFragment();
+          shown.forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tp-result-item" + (item.id === activeId ? " is-active" : "");
+            btn.setAttribute("data-id", String(item.id));
+            const strong = document.createElement("strong");
+            strong.textContent = `${item.brand} ${item.name}`;
+            const meta = document.createElement("span");
+            meta.textContent = `ID ${item.id}${item.code ? " • " + item.code : ""}`;
+            btn.appendChild(strong);
+            btn.appendChild(meta);
+            btn.addEventListener("click", () => selectItem(item));
+            frag.appendChild(btn);
+          });
+          listEl.appendChild(frag);
         }
 
         if (previewImg && previewFallback) {
           previewImg.addEventListener("load", () => {
             previewImg.hidden = false;
             previewFallback.hidden = true;
-            if (toastEl && idEl && idEl.value.trim()) {
-              toastEl.textContent = `✓ Схема ID ${idEl.value.trim()} загружена (кликните для увеличения).`;
-            }
+            if (toastEl) toastEl.textContent = `✓ Схема ID ${activeId} загружена (клик — увеличение).`;
           });
           previewImg.addEventListener("error", () => {
             previewImg.hidden = true;
@@ -571,30 +540,28 @@
           });
         }
 
-        if (brandEl && modelEl) {
-          brandEl.addEventListener("change", () => updatePicker(false));
-          modelEl.addEventListener("input", () => updatePicker(false));
-          if (loadBtn) loadBtn.addEventListener("click", () => updatePicker(true));
-          if (idEl) {
-            idEl.addEventListener("keydown", (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                updatePicker(true);
-              }
-            });
-          }
-
-          document.querySelectorAll(".tp-quick-chip").forEach((chip) => {
-            chip.addEventListener("click", () => {
-              brandEl.value = chip.getAttribute("data-brand") || "Samsung";
-              modelEl.value = chip.getAttribute("data-model") || "";
-              if (idEl) idEl.value = chip.getAttribute("data-id") || "";
-              updatePicker(true);
-            });
+        fetch("../assets/data/egsm-testpoints.json")
+          .then((r) => r.json())
+          .then((data) => {
+            allItems = Array.isArray(data) ? data : [];
+            const brands = [...new Set(allItems.map((i) => i.brand).filter(Boolean))].sort();
+            if (brandEl) {
+              brandEl.innerHTML = `<option value="">Все бренды (${brands.length})</option>`;
+              brands.forEach((b) => {
+                const opt = document.createElement("option");
+                opt.value = b;
+                opt.textContent = b;
+                brandEl.appendChild(opt);
+              });
+            }
+            renderResults();
+          })
+          .catch(() => {
+            if (countEl) countEl.textContent = "Не удалось загрузить индекс моделей.";
           });
 
-          updatePicker(false);
-        }
+        if (brandEl) brandEl.addEventListener("change", renderResults);
+        if (modelEl) modelEl.addEventListener("input", renderResults);
       })();
     </script>
   </body>

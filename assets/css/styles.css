@@ -1197,6 +1197,63 @@ code {
   font-size: 0.92rem;
 }
 
+.tp-results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--ink-subtle);
+}
+
+.tp-results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.tp-result-item {
+  text-align: left;
+  font-family: inherit;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.tp-result-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tp-result-item.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.tp-result-item strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.tp-result-item span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-subtle);
+}
+
 .mode-anim {
   width: 100%;
   height: auto;
